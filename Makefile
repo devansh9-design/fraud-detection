@@ -3,7 +3,7 @@ ifeq ($(OS),Windows_NT)
 PY = .venv/Scripts/python
 endif
 
-.PHONY: setup data eda train evaluate leakage experiments api app test lint docker
+.PHONY: setup data eda train evaluate experiments docs api app test lint docker
 
 setup:            ## create the venv and install everything
 	uv venv --python 3.12 .venv && uv pip install --python .venv -r requirements-dev.txt
@@ -23,9 +23,13 @@ evaluate:         ## the one-time test evaluation (refuses to run twice)
 	$(PY) scripts/final_evaluation.py
 	$(PY) scripts/make_demo_sample.py
 	$(PY) scripts/export_experiments.py
+	$(PY) scripts/build_docs.py
 
 experiments:      ## refresh reports/experiments.md from MLflow
 	$(PY) scripts/export_experiments.py
+
+docs:             ## render README, model card, interview notes from logged artifacts
+	$(PY) scripts/build_docs.py
 
 api:              ## FastAPI on http://localhost:8000 (docs at /docs)
 	$(PY) -m uvicorn api.main:app --reload --port 8000
