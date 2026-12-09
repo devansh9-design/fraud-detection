@@ -63,21 +63,21 @@
     "scale_pos_weight": 4.645768259570856
   },
   "calibration": {
-    "method": "isotonic",
+    "method": "platt",
     "cv_brier": {
       "isotonic": 0.00033446994221368733,
       "platt": 0.0003345685344173709
     },
     "metrics_after": {
-      "pr_auc": 0.7802974145118131,
-      "roc_auc": 0.978817946000206,
+      "pr_auc": 0.7787376510500894,
+      "roc_auc": 0.9727311152093849,
       "recall_at_p90": 0.7192982456140351,
       "recall_at_p95": 0.7192982456140351,
       "precision_at_k": 0.9655172413793104,
-      "brier": 0.00028450701741967115
+      "brier": 0.00033140641602764367
     }
   },
-  "threshold": 0.75,
+  "threshold": 0.3965562255747318,
   "review_cost": 5.0,
   "validation_costs": {
     "no_model": {
@@ -85,25 +85,25 @@
     },
     "threshold_0.5": {
       "threshold": 0.5,
-      "flagged": 43,
-      "tp": 41,
+      "flagged": 42,
+      "tp": 40,
       "fp": 2,
-      "fn": 16,
-      "missed_fraud_amount": 4483.77,
+      "fn": 17,
+      "missed_fraud_amount": 4679.43,
       "false_alarm_cost": 10.0,
-      "total_cost": 4493.77
+      "total_cost": 4689.43
     },
     "cost_optimal": {
-      "threshold": 0.75,
-      "flagged": 43,
-      "tp": 41,
-      "fp": 2,
-      "fn": 16,
-      "missed_fraud_amount": 4483.77,
-      "false_alarm_cost": 10.0,
-      "total_cost": 4493.77
+      "threshold": 0.3965562255747318,
+      "flagged": 51,
+      "tp": 43,
+      "fp": 8,
+      "fn": 14,
+      "missed_fraud_amount": 4482.99,
+      "false_alarm_cost": 40.0,
+      "total_cost": 4522.99
     }
   },
-  "selection_run_id": "bec3390b099b413d988da69d6d76e55e",
-  "git_commit": "ba0c66e83f22d898b2bdccc43c9c41c3630e1f14-dirty"
+  "selection_run_id": "4c88db7c2ae04b30a39f681b6fb1e041",
+  "git_commit": "dbd472a7d9e7df6c35cc16c408c34b8fd2f7aa45"
 }

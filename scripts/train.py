@@ -138,7 +138,7 @@ def plot_cost_curve(y, p, amount, t_best, path: Path, title: str) -> None:
     ax.set_xlabel("threshold on calibrated fraud probability")
     ax.set_ylabel("total cost (€k)")
     ax.set_title(title)
-    ax.set_ylim(0, None)
+    ax.set_ylim(0, no_model_cost(y, amount) * 1.6 / 1000)  # flag-everything end is off-scale
     ax.legend(fontsize=8)
     fig.savefig(path)
     plt.close(fig)
@@ -164,17 +164,26 @@ def plot_pr_point(y, p, t_best, path: Path, title: str) -> None:
 
 
 def plot_reliability(y, raw, cal, path: Path) -> None:
-    from sklearn.calibration import calibration_curve
-
+    """Fixed log-spaced bins: quantile bins all sit near 0 when fraud is 0.1% of rows."""
+    edges = np.array([0, 1e-4, 1e-3, 1e-2, 0.05, 0.2, 0.5, 1.0 + 1e-9])
     fig, ax = plt.subplots(figsize=(6, 5))
-    ax.plot([0, 1], [0, 1], color=TEXT_2, linestyle=":", linewidth=1, label="perfect")
+    ax.plot([1e-5, 1], [1e-5, 1], color=TEXT_2, linestyle=":", linewidth=1, label="perfect")
     for p, color, label in [(raw, NORMAL, "LightGBM raw"), (cal, FRAUD, "calibrated")]:
-        frac, mean = calibration_curve(y, p, n_bins=10, strategy="quantile")
-        ax.plot(mean, frac, marker="o", markersize=5, color=color, label=label)
-    ax.set_xscale("symlog", linthresh=1e-3)
-    ax.set_xlabel("mean predicted probability (quantile bins)")
+        idx = np.digitize(p, edges) - 1
+        xs, ys = [], []
+        for b in range(len(edges) - 1):
+            m = idx == b
+            if m.sum() >= 20:
+                xs.append(p[m].mean())
+                ys.append(max(y[m].mean(), 1e-5))
+        ax.plot(xs, ys, marker="o", markersize=6, color=color, label=label)
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlim(1e-5, 1.5)
+    ax.set_ylim(1e-5, 1.5)
+    ax.set_xlabel("mean predicted probability (log bins, >= 20 rows)")
     ax.set_ylabel("observed fraud rate")
-    ax.set_title("Reliability on validation (in-sample for calibrator)")
+    ax.set_title("Reliability on validation (calibrator fit in-sample)")
     ax.legend(fontsize=8)
     fig.savefig(path)
     plt.close(fig)

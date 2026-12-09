@@ -1,5 +1,5 @@
 {
-  "model_version": "1.0.0+ba0c66e",
+  "model_version": "1.0.0+dbd472a",
   "base_model": "lightgbm_tuned",
   "params": {
     "n_estimators": 150,
@@ -11,8 +11,8 @@
     "reg_lambda": 2.2652654770650726,
     "scale_pos_weight": 4.645768259570856
   },
-  "calibration": "isotonic",
-  "threshold": 0.75,
+  "calibration": "platt",
+  "threshold": 0.3965562255747318,
   "review_cost_eur": 5.0,
   "training_date": "2026-12-09",
   "train_window_seconds": [
@@ -28,17 +28,17 @@
   "valid_rows": 56963,
   "valid_frauds": 57,
   "validation_metrics": {
-    "pr_auc": 0.780297,
-    "roc_auc": 0.978818,
+    "pr_auc": 0.778738,
+    "roc_auc": 0.972731,
     "recall_at_p90": 0.719298,
     "recall_at_p95": 0.719298,
     "precision_at_k": 0.965517,
-    "brier": 0.000285
+    "brier": 0.000331
   },
   "validation_costs_eur": {
     "no_model": 12231.09,
-    "threshold_0.5": 4493.77,
-    "cost_optimal": 4493.77
+    "threshold_0.5": 4689.43,
+    "cost_optimal": 4522.99
   },
   "precision_at_k_k": 29,
   "features": [
@@ -75,8 +75,8 @@
     "hour_sin",
     "hour_cos"
   ],
-  "mlflow_run_id": "bec3390b099b413d988da69d6d76e55e",
-  "git_commit": "ba0c66e83f22d898b2bdccc43c9c41c3630e1f14-dirty",
+  "mlflow_run_id": "4c88db7c2ae04b30a39f681b6fb1e041",
+  "git_commit": "dbd472a7d9e7df6c35cc16c408c34b8fd2f7aa45",
   "seed": 42,
   "artifact_size_mb": 0.043
 }
