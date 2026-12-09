@@ -13,3 +13,4 @@ requests>=2.31
 kaggle>=1.6
 tabulate>=0.9
 imbalanced-learn>=0.12
+sqlalchemy>=2.0

@@ -34,4 +34,10 @@ TARGET = "Class"
 
 
 def mlflow_uri() -> str:
-    return MLRUNS_DIR.as_uri()
+    """Local SQLite tracking store (MLflow 3 retired the plain-file backend)."""
+    MLRUNS_DIR.mkdir(parents=True, exist_ok=True)
+    return f"sqlite:///{(MLRUNS_DIR / 'mlflow.db').as_posix()}"
+
+
+def mlflow_artifact_uri() -> str:
+    return (MLRUNS_DIR / "artifacts").as_uri()

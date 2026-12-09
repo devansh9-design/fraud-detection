@@ -6,7 +6,7 @@ import os
 import subprocess
 from contextlib import contextmanager
 
-from .config import ROOT, SEED, mlflow_uri
+from .config import ROOT, SEED, mlflow_artifact_uri, mlflow_uri
 
 os.environ.setdefault("MLFLOW_DISABLE_AGENT_HINT", "1")
 EXPERIMENT = "fraud-detection"
@@ -27,6 +27,8 @@ def run(name: str, stage: str, params: dict | None = None):
     import mlflow
 
     mlflow.set_tracking_uri(mlflow_uri())
+    if mlflow.get_experiment_by_name(EXPERIMENT) is None:
+        mlflow.create_experiment(EXPERIMENT, artifact_location=mlflow_artifact_uri())
     mlflow.set_experiment(EXPERIMENT)
     with mlflow.start_run(run_name=name) as r:
         mlflow.set_tags({"stage": stage, "git_commit": git_commit(), "seed": SEED})
