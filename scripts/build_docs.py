@@ -17,7 +17,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 A = ROOT / "artifacts"
 T = ROOT / "docs" / "templates"
-DEMO_URL = os.environ.get("DEMO_URL", "")
+DEMO_URL = os.environ.get("DEMO_URL", "https://fraud-detection-2qunnw3iw7zt37ovpeahur.streamlit.app/")
 REPO_URL = os.environ.get("REPO_URL", "https://github.com/devansh9-design/fraud-detection")
 
 
