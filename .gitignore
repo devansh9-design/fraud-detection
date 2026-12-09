@@ -1,0 +1,22 @@
+# data & artifacts
+data/raw/
+data/processed/
+mlruns/
+mlartifacts/
+*.db
+artifacts/tmp/
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+# secrets
+.env
+kaggle.json
+.streamlit/secrets.toml
+# os/editor
+.DS_Store
+.vscode/
+.idea/
