@@ -19,7 +19,7 @@ st.title("Card fraud scoring demo")
 st.caption(
     "LightGBM trained on the first ~33 h of the ULB credit-card dataset, calibrated and "
     "thresholded on the next ~7 h, evaluated once on the final ~8 h. "
-    "These transactions come from that untouched test window."
+    "These transactions come from that held-out test window."
 )
 if test:
     c1, c2, c3, c4 = st.columns(4)

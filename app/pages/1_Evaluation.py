@@ -42,7 +42,7 @@ else:
     ax.axvline(model.threshold, color=ACCENT, linewidth=1, label="chosen on validation")
     ax.set_xlabel("threshold")
     ax.set_ylabel("cost (€k)")
-    ax.set_ylim(0, None)
+    ax.set_ylim(0, base * 1.6 / 1000)  # the flag-everything end is off-scale
     ax.legend(fontsize=8)
     st.pyplot(fig, clear_figure=True)
     st.caption("Moving the slider here is exploration only: the threshold was fixed on "

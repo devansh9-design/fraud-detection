@@ -1,16 +1,15 @@
+# Everything: data download, EDA, training, tracking, tests.
 -r requirements.txt
-duckdb>=1.0
-optuna>=3.6
-mlflow-skinny>=2.14
-fastapi>=0.111
-uvicorn[standard]>=0.30
-pydantic>=2.7
-httpx>=0.27
-pytest>=8.2
-ruff>=0.5
-openml>=0.14
-requests>=2.31
-kaggle>=1.6
-tabulate>=0.9
-imbalanced-learn>=0.12
-sqlalchemy>=2.0
+-r requirements-api.txt
+duckdb==2.0.1
+optuna==5.1.0
+mlflow-skinny==3.18.1
+sqlalchemy==2.1.10
+imbalanced-learn==0.14.2
+openml==0.15.1
+kaggle==2.2.5
+requests==2.34.2
+tabulate==0.10.0
+httpx==0.29.0
+pytest==9.2.0
+ruff==0.17.6

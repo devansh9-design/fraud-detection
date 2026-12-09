@@ -21,3 +21,4 @@ kaggle.json
 .vscode/
 .idea/
 *.log
+.claude/

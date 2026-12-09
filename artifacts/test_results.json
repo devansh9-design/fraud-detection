@@ -1,0 +1,104 @@
+{
+  "run_id": "9aac864bde234f7b80e69667411b27b5",
+  "git_commit": "a02808c3e00dd6e215482da116f00fc5dfee11dc",
+  "model_version": "1.0.0+b877cbf",
+  "test_rows": 56962,
+  "test_frauds": 75,
+  "test_window_hours": 7.65,
+  "k": 32,
+  "threshold": 0.3965562255747318,
+  "review_cost": 5.0,
+  "metrics": {
+    "pr_auc": 0.7847263648116696,
+    "roc_auc": 0.981438407134612,
+    "recall_at_p90": 0.72,
+    "recall_at_p95": 0.68,
+    "precision_at_k": 1.0,
+    "brier": 0.00043024814621116166
+  },
+  "bootstrap_ci": {
+    "pr_auc": {
+      "value": 0.7847263648116696,
+      "ci_low": 0.6927634395720844,
+      "ci_high": 0.8679636164711704,
+      "n_boot": 1000
+    },
+    "roc_auc": {
+      "value": 0.981438407134612,
+      "ci_low": 0.9642200381959447,
+      "ci_high": 0.993611847773202,
+      "n_boot": 1000
+    },
+    "recall_at_p90": {
+      "value": 0.72,
+      "ci_low": 0.5952220077220077,
+      "ci_high": 0.820231921636416,
+      "n_boot": 1000
+    },
+    "recall_at_p95": {
+      "value": 0.68,
+      "ci_low": 0.5615812343496833,
+      "ci_high": 0.7978089887640448,
+      "n_boot": 1000
+    },
+    "precision_at_k": {
+      "value": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "n_boot": 1000
+    },
+    "brier": {
+      "value": 0.00043024814621116166,
+      "ci_low": 0.0002892290466920492,
+      "ci_high": 0.00058828522290946,
+      "n_boot": 1000
+    },
+    "saving_vs_no_model": {
+      "value": 3767.9599999999996,
+      "ci_low": 1281.3967499999997,
+      "ci_high": 7534.266999999999,
+      "n_boot": 1000
+    },
+    "saving_vs_t05": {
+      "value": 31.73999999999978,
+      "ci_low": -19.259000000000228,
+      "ci_high": 121.45999999999914,
+      "n_boot": 1000
+    }
+  },
+  "n_boot": 1000,
+  "costs": {
+    "no_model": {
+      "total_cost": 7729.26,
+      "flagged": 0
+    },
+    "threshold_0.5": {
+      "threshold": 0.5,
+      "flagged": 58,
+      "tp": 52,
+      "fp": 6,
+      "fn": 23,
+      "missed_fraud_amount": 3963.0400000000004,
+      "false_alarm_cost": 30.0,
+      "total_cost": 3993.0400000000004
+    },
+    "cost_optimal_threshold": {
+      "threshold": 0.3965562255747318,
+      "flagged": 63,
+      "tp": 55,
+      "fp": 8,
+      "fn": 20,
+      "missed_fraud_amount": 3921.3000000000006,
+      "false_alarm_cost": 40.0,
+      "total_cost": 3961.3000000000006
+    },
+    "expected_cost_rule_p_x_amount": {
+      "flagged": 73,
+      "missed_fraud_amount": 2443.2900000000004,
+      "false_alarm_cost": 245.0,
+      "total_cost": 2688.2900000000004
+    }
+  },
+  "saving_vs_no_model": 3767.9599999999996,
+  "saving_vs_t05": 31.73999999999978
+}
