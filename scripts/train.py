@@ -237,7 +237,6 @@ def main() -> None:
     args = ap.parse_args()
     assert args.trials <= 50, "keep the tuning light (<= 50 trials)"
 
-    np.random.seed(SEED)
     for d in (ARTIFACTS_DIR, FIGURES_DIR, MODELS_DIR):
         d.mkdir(parents=True, exist_ok=True)
 
@@ -319,7 +318,9 @@ def main() -> None:
         for tr_i, te_i in StratifiedKFold(5, shuffle=True, random_state=SEED).split(raw_v, yv):
             oof[te_i] = calibrate(fit_calibrator(raw_v[tr_i], yv[tr_i], method), raw_v[te_i])
         cv_brier[method] = float(brier_score_loss(yv, oof))
-    cal_method = min(cv_brier, key=cv_brier.get)
+    # Isotonic needs many positives; with ~60 validation frauds it overfits into coarse
+    # steps. Prefer the 2-parameter Platt fit unless isotonic is clearly (>1%) better.
+    cal_method = "isotonic" if cv_brier["isotonic"] < 0.99 * cv_brier["platt"] else "platt"
     calibrator = fit_calibrator(raw_v, yv, cal_method)
     p_cal = calibrate(calibrator, raw_v)
     print(f"calibration CV Brier: {cv_brier} -> {cal_method}")

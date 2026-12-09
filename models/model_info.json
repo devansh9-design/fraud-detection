@@ -1,0 +1,82 @@
+{
+  "model_version": "1.0.0+ba0c66e",
+  "base_model": "lightgbm_tuned",
+  "params": {
+    "n_estimators": 150,
+    "learning_rate": 0.007714982356779974,
+    "num_leaves": 5,
+    "min_child_samples": 43,
+    "subsample": 0.7208087124730977,
+    "colsample_bytree": 0.5090411244429759,
+    "reg_lambda": 2.2652654770650726,
+    "scale_pos_weight": 4.645768259570856
+  },
+  "calibration": "isotonic",
+  "threshold": 0.75,
+  "review_cost_eur": 5.0,
+  "training_date": "2026-12-09",
+  "train_window_seconds": [
+    0.0,
+    120395.0
+  ],
+  "valid_window_seconds": [
+    120396.0,
+    145247.0
+  ],
+  "train_rows": 170882,
+  "train_frauds": 360,
+  "valid_rows": 56963,
+  "valid_frauds": 57,
+  "validation_metrics": {
+    "pr_auc": 0.780297,
+    "roc_auc": 0.978818,
+    "recall_at_p90": 0.719298,
+    "recall_at_p95": 0.719298,
+    "precision_at_k": 0.965517,
+    "brier": 0.000285
+  },
+  "validation_costs_eur": {
+    "no_model": 12231.09,
+    "threshold_0.5": 4493.77,
+    "cost_optimal": 4493.77
+  },
+  "precision_at_k_k": 29,
+  "features": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "V16",
+    "V17",
+    "V18",
+    "V19",
+    "V20",
+    "V21",
+    "V22",
+    "V23",
+    "V24",
+    "V25",
+    "V26",
+    "V27",
+    "V28",
+    "log_amount",
+    "hour",
+    "hour_sin",
+    "hour_cos"
+  ],
+  "mlflow_run_id": "bec3390b099b413d988da69d6d76e55e",
+  "git_commit": "ba0c66e83f22d898b2bdccc43c9c41c3630e1f14-dirty",
+  "seed": 42,
+  "artifact_size_mb": 0.043
+}

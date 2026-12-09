@@ -150,6 +150,12 @@ def main() -> None:
         - costs["cost_optimal_threshold"]["total_cost"],
     }
     (ARTIFACTS_DIR / "test_results.json").write_text(json.dumps(out, indent=2) + "\n")
+    # per-row scores for the Streamlit "cost vs threshold" slider (no raw features)
+    import pandas as pd
+
+    pd.DataFrame({"y": y.astype("int8"), "p": p.astype("float32"),
+                  "amount": amount.astype("float32")}).to_parquet(
+        ARTIFACTS_DIR / "test_scores.parquet", index=False)
     log_event({"status": "completed", "forced": args.force, "mlflow_run_id": run_id,
                "pr_auc": point["pr_auc"]})
     print(json.dumps({k2: out[k2] for k2 in ["metrics", "costs", "saving_vs_no_model",

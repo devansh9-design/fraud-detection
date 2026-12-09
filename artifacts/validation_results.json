@@ -1,0 +1,109 @@
+{
+  "split": {
+    "t_train_end": 120396.0,
+    "t_valid_end": 145248.0,
+    "train_rows": 170882,
+    "train_frauds": 360,
+    "valid_rows": 56963,
+    "valid_frauds": 57
+  },
+  "k": 29,
+  "models": {
+    "never_fraud": {
+      "pr_auc": 0.0010006495444411284,
+      "roc_auc": 0.5,
+      "recall_at_p90": 0.0,
+      "recall_at_p95": 0.0,
+      "precision_at_k": 0.0,
+      "brier": 0.0010006495444411284
+    },
+    "logistic_regression": {
+      "pr_auc": 0.75728947600585,
+      "roc_auc": 0.9732862011282378,
+      "recall_at_p90": 0.6666666666666666,
+      "recall_at_p95": 0.6140350877192983,
+      "precision_at_k": 1.0,
+      "brier": 0.03652559150904293
+    },
+    "lightgbm_default": {
+      "pr_auc": 0.7783646517449193,
+      "roc_auc": 0.9759147279508651,
+      "recall_at_p90": 0.7192982456140351,
+      "recall_at_p95": 0.6842105263157895,
+      "precision_at_k": 1.0,
+      "brier": 0.00046664333027456083
+    },
+    "lightgbm_tuned": {
+      "pr_auc": 0.7787376510500894,
+      "roc_auc": 0.9727311152093849,
+      "recall_at_p90": 0.7192982456140351,
+      "recall_at_p95": 0.7192982456140351,
+      "precision_at_k": 0.9655172413793104,
+      "brier": 0.0004028989273368178,
+      "cv_pr_auc": 0.8129888517509626
+    },
+    "isolation_forest": {
+      "pr_auc": 0.023983987272657572,
+      "roc_auc": 0.9387928754159677,
+      "recall_at_p90": 0.0,
+      "recall_at_p95": 0.0,
+      "precision_at_k": 0.0,
+      "brier": 0.03329563680105696
+    }
+  },
+  "chosen": "lightgbm_tuned",
+  "best_params": {
+    "n_estimators": 150,
+    "learning_rate": 0.007714982356779974,
+    "num_leaves": 5,
+    "min_child_samples": 43,
+    "subsample": 0.7208087124730977,
+    "colsample_bytree": 0.5090411244429759,
+    "reg_lambda": 2.2652654770650726,
+    "scale_pos_weight": 4.645768259570856
+  },
+  "calibration": {
+    "method": "isotonic",
+    "cv_brier": {
+      "isotonic": 0.00033446994221368733,
+      "platt": 0.0003345685344173709
+    },
+    "metrics_after": {
+      "pr_auc": 0.7802974145118131,
+      "roc_auc": 0.978817946000206,
+      "recall_at_p90": 0.7192982456140351,
+      "recall_at_p95": 0.7192982456140351,
+      "precision_at_k": 0.9655172413793104,
+      "brier": 0.00028450701741967115
+    }
+  },
+  "threshold": 0.75,
+  "review_cost": 5.0,
+  "validation_costs": {
+    "no_model": {
+      "total_cost": 12231.09
+    },
+    "threshold_0.5": {
+      "threshold": 0.5,
+      "flagged": 43,
+      "tp": 41,
+      "fp": 2,
+      "fn": 16,
+      "missed_fraud_amount": 4483.77,
+      "false_alarm_cost": 10.0,
+      "total_cost": 4493.77
+    },
+    "cost_optimal": {
+      "threshold": 0.75,
+      "flagged": 43,
+      "tp": 41,
+      "fp": 2,
+      "fn": 16,
+      "missed_fraud_amount": 4483.77,
+      "false_alarm_cost": 10.0,
+      "total_cost": 4493.77
+    }
+  },
+  "selection_run_id": "bec3390b099b413d988da69d6d76e55e",
+  "git_commit": "ba0c66e83f22d898b2bdccc43c9c41c3630e1f14-dirty"
+}

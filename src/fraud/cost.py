@@ -62,10 +62,12 @@ def candidate_thresholds(p, max_points: int = 2000) -> np.ndarray:
 
 
 def best_threshold(y, p, amount, review_cost: float, thresholds=None) -> tuple[float, float]:
-    """Threshold with the lowest total cost (ties -> the highest threshold, fewer reviews)."""
+    """Threshold with the lowest total cost. Cost is flat between neighbouring scores, so
+    when several candidates tie we take the middle of the tied range rather than its edge."""
     t, c = cost_curve(y, p, amount, review_cost, thresholds)
-    best = np.flatnonzero(c == c.min())[-1]
-    return float(t[best]), float(c[best])
+    tied = t[np.isclose(c, c.min(), rtol=0, atol=1e-9)]
+    t_best = float(tied[len(tied) // 2])  # an actual tied candidate, so its cost is the minimum
+    return t_best, float(c.min())
 
 
 def no_model_cost(y, amount) -> float:
