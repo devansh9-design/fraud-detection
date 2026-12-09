@@ -12,3 +12,4 @@ openml>=0.14
 requests>=2.31
 kaggle>=1.6
 tabulate>=0.9
+imbalanced-learn>=0.12
