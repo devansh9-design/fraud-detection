@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 A = ROOT / "artifacts"
 T = ROOT / "docs" / "templates"
 DEMO_URL = os.environ.get("DEMO_URL", "")
-REPO_URL = os.environ.get("REPO_URL", "")
+REPO_URL = os.environ.get("REPO_URL", "https://github.com/devansh9-design/fraud-detection")
 
 
 def eur(x: float) -> str:

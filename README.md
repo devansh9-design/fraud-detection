@@ -3,7 +3,7 @@
 
 **A LightGBM fraud model on 284,807 real card transactions, with a time-based split, a decision threshold set by cost, SHAP explanations for each score, a FastAPI service and a Streamlit demo.** Live demo: _(deploying)_
 
-
+[![CI](https://github.com/devansh9-design/fraud-detection/actions/workflows/ci.yml/badge.svg)](https://github.com/devansh9-design/fraud-detection/actions/workflows/ci.yml)
 
 ## Results (test window, scored once)
 
