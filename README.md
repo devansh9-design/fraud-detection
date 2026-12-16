@@ -3,7 +3,9 @@
 
 Rank transactions for review, inspect the five strongest SHAP contributions and compare score distributions across batches. FastAPI serves a browser dashboard and a calibrated LightGBM model trained on anonymized European card transactions.
 
-[**Live demo**](https://fraud-detection-2qunnw3iw7zt37ovpeahur.streamlit.app/) (Streamlit single-transaction demo) · [Dashboard setup](#run-the-dashboard) · [Model card](docs/MODEL_CARD.md)
+[**Open Cardwatch**](https://cardwatch-fraud.onrender.com/) · [API docs](https://cardwatch-fraud.onrender.com/docs) · [**Live demo**](https://fraud-detection-2qunnw3iw7zt37ovpeahur.streamlit.app/) (Streamlit) · [Model card](docs/MODEL_CARD.md)
+
+The free Render service may take a moment to wake up. Try the built-in sample or upload an anonymous CSV. Saved history requires [a PostgreSQL connection](#optional-postgresql-history).
 
 [![CI](https://github.com/devansh9-design/fraud-detection/actions/workflows/ci.yml/badge.svg)](https://github.com/devansh9-design/fraud-detection/actions/workflows/ci.yml)
 
