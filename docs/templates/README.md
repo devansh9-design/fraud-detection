@@ -1,8 +1,42 @@
-# Card fraud detection, evaluated honestly
+# Cardwatch · Credit card fraud detection
 
-**A LightGBM fraud model on 284,807 real card transactions, with a time-based split, a decision threshold set by cost, SHAP explanations for each score, a FastAPI service and a Streamlit demo.** {{demo_link}}
+Rank transactions for review, inspect the five strongest SHAP contributions and compare score distributions across batches. FastAPI serves a browser dashboard and a calibrated LightGBM model trained on anonymized European card transactions.
+
+{{demo_link}} (Streamlit single-transaction demo) · [Dashboard setup](#run-the-dashboard) · [Model card](docs/MODEL_CARD.md)
 
 {{ci_badge}}
+
+![Cardwatch showing an enriched sample, a review queue and signed feature contributions](docs/cardwatch.png)
+
+## Run the dashboard
+
+With Docker installed, run these commands from the repository root.
+
+```bash
+docker build -t fraud-api .
+docker run --rm -p 127.0.0.1:8000:8000 fraud-api
+```
+
+Open [Cardwatch](http://127.0.0.1:8000/) or [the API documentation](http://127.0.0.1:8000/docs). The image includes the model and sample. No training run or database is required. For native Python 3.12, install `requirements-api.txt` and run `uvicorn api.main:app`.
+
+1. Filter by **Review** and pick a row. The chart explains the uncalibrated log-odds. The decision uses the calibrated probability.
+2. Choose **Import CSV** and download the sample. Upload up to 1,000 rows (1 MB) with exactly `Time`, `V1` through `V28`, and `Amount`. Use only anonymous research data. Export preserves input order and omits the feature values.
+3. Open **Monitoring** for the current score distribution. The sample deliberately includes extra fraud cases. Its review rate is unsuitable for estimating prevalence.
+
+For batch API clients, send the CSV as the request body.
+
+```bash
+curl -fsS http://127.0.0.1:8000/sample.csv -o sample.csv
+curl -fsS -H 'Content-Type: text/csv' --data-binary @sample.csv http://127.0.0.1:8000/batch
+```
+
+### Optional PostgreSQL history
+
+Set `FRAUD_DATABASE_URL` in the server environment to a dedicated PostgreSQL database with table creation privileges. Pass it to Docker with `-e FRAUD_DATABASE_URL`. Use TLS for remote connections. To run the integration test, set `FRAUD_TEST_DATABASE_URL` to a separate disposable database.
+
+Saving is opt-in per upload. An HTTP-only browser cookie scopes access to the ten latest saved batches. Stored fields include row probabilities, timestamp, threshold and model version. Raw uploads, filenames, amounts and feature vectors are excluded. Batches older than 30 days are hidden and purged on the next save. Use **Clear saved history** before clearing cookies. This browser-based demo has no user accounts.
+
+The comparison reports total variation distance between two ten-bin probability histograms. A shift can reflect a different transaction mix. Confirm changes in accuracy separately using labeled outcomes.
 
 ## Results (test window, scored once)
 
@@ -75,7 +109,7 @@ flowchart LR
 | Models compared on validation → [experiment log](reports/experiments.md) | `scripts/train.py` |
 | Leakage demo | `scripts/leakage_experiment.py` |
 | One-time test evaluation, refuses a second run, logs every attempt | `scripts/final_evaluation.py`, `artifacts/final_evaluation_log.jsonl` |
-| API: `POST /score`, `/health`, `/model-info` | `api/main.py`, `Dockerfile` |
+| Scoring API, dashboard and optional history | `api/main.py`, `api/static/`, `api/history.py`, `Dockerfile` |
 | Demo app | `app/Score_a_transaction.py`, `app/pages/1_Evaluation.py` |
 | [Model card](docs/MODEL_CARD.md) · [Interview notes](docs/INTERVIEW-NOTES.md) | `docs/` |
 
@@ -116,11 +150,11 @@ curl -X POST localhost:8000/score -H "Content-Type: application/json" \
 
 ## Tech stack
 
-Python · DuckDB SQL · pandas · scikit-learn · LightGBM · Optuna · SHAP · MLflow · FastAPI · Pydantic · Streamlit · Docker · GitHub Actions · pytest · ruff
+Python · DuckDB SQL · pandas · scikit-learn · LightGBM · Optuna · SHAP · MLflow · FastAPI · PostgreSQL · Pydantic · Streamlit · Docker · GitHub Actions · pytest · ruff
 
 ## Data and licence
 
-*Credit Card Fraud Detection*, Machine Learning Group, Université Libre de Bruxelles (ULB) and Worldline. Published on Kaggle (`mlg-ulb/creditcardfraud`) under the **Open Database License (ODbL) 1.0**, and mirrored on OpenML (dataset 1597). The data is not committed. `app/demo_transactions.csv` is a small sample redistributed under the same licence. Please cite:
+*Credit Card Fraud Detection*, Machine Learning Group, Université Libre de Bruxelles (ULB) and Worldline. Published on Kaggle (`mlg-ulb/creditcardfraud`) under the **Open Database License (ODbL) 1.0**, and mirrored on OpenML (dataset 1597). The full raw dataset is excluded. `app/demo_transactions.csv` is a small sample redistributed under the same licence. Please cite:
 
 > Andrea Dal Pozzolo, Olivier Caelen, Reid A. Johnson and Gianluca Bontempi. *Calibrating Probability with Undersampling for Unbalanced Classification.* IEEE Symposium Series on Computational Intelligence (SSCI), 2015.
 

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cardwatch · Fraud detection</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/dashboard.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <strong class="brand"
+          ><svg width="33" height="33" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="10" fill="#0c7969" />
+            <path
+              d="M6 16h5l3-8 4 16 3-8h5"
+              stroke="white"
+              stroke-width="2.5"
+              fill="none"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            /></svg
+          >Cardwatch</strong
+        >
+        <nav>
+          <button class="active" id="queueTab">Transactions</button
+          ><button id="monitorTab">Monitoring</button>
+        </nav>
+        <a class="docs" href="/docs">API docs</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="row heading">
+        <div>
+          <h1 id="title">Transaction review</h1>
+          <div id="source">Loading sample transactions…</div>
+        </div>
+        <div class="actions">
+          <button id="export" disabled>Export results</button
+          ><button class="primary" id="import">Import CSV</button>
+        </div>
+      </div>
+      <p id="error" role="alert" hidden></p>
+      <section id="metrics" aria-label="Batch metrics"></section>
+      <section id="queue" hidden>
+        <div class="card ledger">
+          <div class="row pad">
+            <h2>Transactions</h2>
+            <select id="sort" aria-label="Sort transactions">
+              <option value="risk">Highest risk</option>
+              <option value="amount">Highest amount</option>
+              <option value="row">Original order</option>
+            </select>
+          </div>
+          <div id="filters" class="actions">
+            <button data-filter="all" class="chosen">All</button><button data-filter="review">Review</button
+            ><button data-filter="approve">Approve</button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Row</th>
+                <th>Amount</th>
+                <th>Fraud risk</th>
+                <th>Decision</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <div class="row pad">
+            <small id="count"></small>
+            <div class="actions">
+              <button id="prev" aria-label="Previous page">←</button
+              ><button id="next" aria-label="Next page">→</button>
+            </div>
+          </div>
+        </div>
+        <aside class="card pad" id="details" tabindex="-1"></aside>
+      </section>
+      <section id="monitor" hidden>
+        <div class="card pad">
+          <h2>Score distribution</h2>
+          <p>Share of transactions in each probability range</p>
+          <div id="plot"></div>
+          <div id="drift"></div>
+        </div>
+        <div class="card pad">
+          <h2>Saved batches</h2>
+          <p id="historyNote"></p>
+          <div id="history"></div>
+          <button id="clear" hidden>Clear saved history</button>
+        </div>
+      </section>
+      <footer class="row">
+        <span id="version"></span><span>Research model · Decisions are suggestions only</span>
+      </footer>
+    </main>
+    <dialog id="upload">
+      <form id="uploadForm">
+        <div class="row">
+          <h2>Import transactions</h2>
+          <button type="button" id="close" aria-label="Close">×</button>
+        </div>
+        <p>Use anonymous research data only. Never upload card numbers or personal information.</p>
+        <p>UTF-8 CSV · Up to 1,000 rows and 1 MB<br />Columns: Time, V1 through V28, Amount (€)</p>
+        <a href="/sample.csv" download>Download sample CSV ↓</a>
+        <input type="file" id="file" accept=".csv,text/csv" required />
+        <label id="saveLabel" hidden
+          ><input type="checkbox" id="remember" /> Save row scores for this browser (up to 30 days)</label
+        >
+        <p id="fileError" role="alert" hidden></p>
+        <div class="row">
+          <button type="button" id="sample">Reset to sample</button
+          ><button class="primary" id="submit">Score batch</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

@@ -4,6 +4,7 @@ mlruns
 .git
 reports
 artifacts
-app
+app/*
+!app/demo_transactions.csv
 tests
 **/__pycache__
